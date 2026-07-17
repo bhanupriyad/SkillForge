@@ -1,0 +1,100 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Career Analysis</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+{% include "navbar.html" %}
+
+<div class="container">
+
+    <h1>🎯 Career Analysis Report</h1>
+
+    <h2>{{ career_goal }}</h2>
+
+    <p>
+        We analyzed your current skills and generated a personalized learning path.
+    </p>
+
+    <hr>
+
+    <div class="info-grid">
+
+        <div class="info-box">
+
+            <h3>Readiness Score</h3>
+
+            <h1>{{ score }}%</h1>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>Target Duration</h3>
+
+            <p>{{ duration }}</p>
+
+            <h3>Study Time</h3>
+
+            <p>{{ hours }} Hours / Day</p>
+
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>✅ Skills You Already Have</h2>
+
+        <ul>
+
+            {% for skill in known_skills %}
+
+                <li>{{ skill }}</li>
+
+            {% empty %}
+
+                <li>No matching skills found.</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <div class="section">
+
+        <h2>📈 Skills You Should Learn</h2>
+
+        <ul>
+
+            {% for skill in missing_skills %}
+
+                <li>{{ skill }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <br>
+
+    <a class="back-btn" href="{% url 'learning' %}">
+        Continue Learning →
+    </a>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+{% include "navbar.html" %}
+
+<div class="container">
+
+    <h1>👋 Welcome {{ request.user.username }}</h1>
+
+    <p>
+        Let's continue your learning journey.
+    </p>
+
+    <hr>
+
+    <div class="info-box">
+
+        <h2>🎯 Career Goal</h2>
+
+        <h3>{{ career_goal }}</h3>
+
+    </div>
+
+    <br>
+
+    <div class="info-box">
+
+        <h2>📈 Learning Progress</h2>
+
+        <h1>{{ progress }}%</h1>
+
+        <p>
+
+            {{ completed }}
+
+            of
+
+            {{ total_skills }}
+
+            skills completed
+
+        </p>
+
+    </div>
+
+    <br>
+
+    <div class="info-box">
+
+        <h2>📚 Study Plan</h2>
+
+        <p><strong>{{ hours }}</strong> Hours / Day</p>
+
+        <p><strong>{{ duration }}</strong></p>
+
+    </div>
+
+    <br>
+
+    <div class="info-box">
+
+        <h2>⚡ Quick Actions</h2>
+
+        <a class="back-btn" href="{% url 'learning' %}">
+            Continue Learning →
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

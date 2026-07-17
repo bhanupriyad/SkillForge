@@ -1,0 +1,66 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Learning Journey</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🚀 {{ career_goal }}</h1>
+
+    <p>Your personalized learning roadmap.</p>
+
+    <hr><br>
+
+    {% for phase in phases %}
+
+    <div class="phase-card">
+
+        <h2>📦 {{ phase.title }}</h2>
+
+        <p><strong>Duration:</strong> {{ phase.duration }}</p>
+
+        <p>{{ phase.goal }}</p>
+
+        <h3>Skills You'll Learn</h3>
+
+        <ul>
+
+            {% for skill in phase.skills %}
+
+            <li class="skill-item">
+
+    <input type="checkbox">
+
+    <a href="{% url 'skill_detail' skill %}">
+        {{ skill }}
+    </a>
+
+</li>
+
+            {% endfor %}
+
+        </ul>
+
+        <h3>Mini Project</h3>
+
+        <p>{{ phase.mini_project }}</p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+
+</html>

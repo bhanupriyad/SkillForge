@@ -1,0 +1,95 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>{{ skill_name }}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+    {% include "navbar.html" %}
+
+<div class="container">
+
+    <div class="skill-card">
+
+        <h1>🚀 {{ skill_name }}</h1>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <h3>Difficulty</h3>
+                <p>{{ skill.difficulty }}</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Estimated Time</h3>
+                <p>{{ skill.time }}</p>
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h2>📘 Why Learn?</h2>
+
+            <p>{{ skill.why }}</p>
+
+        </div>
+
+        <div class="section">
+
+            <h2>✅ Prerequisites</h2>
+
+            <ul>
+
+                {% for item in skill.prerequisites %}
+
+                    <li>{{ item }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <div class="section">
+
+            <h2>📚 Learning Resources</h2>
+
+            <ul>
+
+                {% for item in skill.resources %}
+
+                    <li>{{ item }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <div class="section">
+
+            <h2>💻 Mini Project</h2>
+
+            <p>{{ skill.project }}</p>
+
+        </div>
+
+        <a class="back-btn" href="{% url 'learning' %}">
+            ← Back to Learning Journey
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

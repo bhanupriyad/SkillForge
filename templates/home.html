@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkillForge</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    {% include "navbar.html" %}
+<div class="container">
+
+    <h1>🚀 SkillForge</h1>
+
+    <h2>Personalized Career Roadmap Generator</h2>
+
+    <p>Plan your learning journey based on your goals, skills, and available time.</p>
+
+    <hr>
+
+    <form method="POST">
+    {% csrf_token %}
+
+        <label>Career Goal</label>
+
+<select name="career_goal">
+
+    <option value="">Select your career goal</option>
+
+    <option>Backend Developer</option>
+    <option>Frontend Developer</option>
+    <option>Full Stack Developer</option>
+    <option>AI / ML Engineer</option>
+    <option>Data Analyst</option>
+    <option>Data Scientist</option>
+    <option>DevOps Engineer</option>
+    <option>Cybersecurity Analyst</option>
+    <option>Product Manager</option>
+    <option>UI / UX Designer</option>
+
+</select>
+
+        <label>Current Skills</label>
+        <br>
+        <textarea
+    rows="5"
+    name="skills"
+    placeholder="Example:
+    Python
+    HTML
+    CSS"></textarea>
+        <br><br>
+
+        <label>Hours Available Per Day</label>
+        <br>
+        <input
+        type="number"
+        name="hours"
+        min="1"
+        max="12"
+        placeholder="Example: 3">
+        <br><br>
+        
+        <label>Target Duration</label>
+
+<select name="duration">
+
+    <option>3 Months</option>
+    <option>6 Months</option>
+    <option>9 Months</option>
+    <option>12 Months</option>
+
+</select>
+
+        <button type="submit">
+    Generate My Roadmap 🚀
+</button>
+</form>
+
+</div>
+
+</body>

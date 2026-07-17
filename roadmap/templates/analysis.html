@@ -1,0 +1,110 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Career Analysis | SkillForge</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<h1>🚀 SkillForge</h1>
+
+<h2>{{ career_goal }}</h2>
+
+<p>
+We analyzed your current skills and created your career profile.
+</p>
+
+
+<hr>
+
+
+<h2>📊 Readiness Score</h2>
+
+<h1>{{ score }}%</h1>
+
+
+<hr>
+
+
+<h2>✅ Skills You Already Have</h2>
+
+<ul>
+
+{% for skill in known_skills %}
+
+<li>{{ skill }}</li>
+
+{% empty %}
+
+<li>No matching skills found yet.</li>
+
+{% endfor %}
+
+</ul>
+
+
+
+<hr>
+
+
+
+<h2>❌ Skills You Need To Learn</h2>
+
+
+<ul>
+
+{% for skill in missing_skills %}
+
+<li>{{ skill }}</li>
+
+{% empty %}
+
+<li>You have completed all required skills!</li>
+
+{% endfor %}
+
+</ul>
+
+
+<hr>
+
+
+<p>
+⏳ Available Time:
+<strong>{{ hours }} hours/day</strong>
+</p>
+
+
+<p>
+🎯 Target Duration:
+<strong>{{ duration }}</strong>
+</p>
+
+
+
+<form action="{% url 'learning' %}" method="get">
+
+    <button type="submit">
+        Continue Learning →
+    </button>
+
+</form>
+
+
+</div>
+
+
+</body>
+
+</html>
