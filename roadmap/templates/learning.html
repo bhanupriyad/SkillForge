@@ -1,66 +1,173 @@
-{% load static %}
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html>
+{% block content %}
 
-<head>
+<div class="container mt-5">
 
-    <title>Learning Journey</title>
+    <div class="text-center mb-5">
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+        <h1>🚀 {{ career.name }} Roadmap</h1>
 
-</head>
+        <p class="text-muted">
+            Complete each phase step by step to become job-ready.
+        </p>
 
-<body>
-
-<div class="container">
-
-    <h1>🚀 {{ career_goal }}</h1>
-
-    <p>Your personalized learning roadmap.</p>
-
-    <hr><br>
+    </div>
 
     {% for phase in phases %}
 
-    <div class="phase-card">
+    <div class="card shadow mb-4">
 
-        <h2>📦 {{ phase.title }}</h2>
+        <div class="card-header bg-primary text-white">
 
-        <p><strong>Duration:</strong> {{ phase.duration }}</p>
+            <h4 class="mb-0">
+                📍 {{ phase.title }}
+            </h4>
 
-        <p>{{ phase.goal }}</p>
+        </div>
 
-        <h3>Skills You'll Learn</h3>
+        <div class="card-body">
 
-        <ul>
+            <p>
+                <strong>⏳ Duration:</strong>
+                {{ phase.duration }}
+            </p>
 
-            {% for skill in phase.skills %}
+            <p>
+                <strong>🎯 Goal:</strong>
+                {{ phase.goal }}
+            </p>
 
-            <li class="skill-item">
+            <p>
+                <strong>💻 Mini Project:</strong>
+                {{ phase.mini_project }}
+            </p>
 
-    <input type="checkbox">
+            <hr>
 
-    <a href="{% url 'skill_detail' skill %}">
-        {{ skill }}
-    </a>
+            <h5>Skills to Learn</h5>
 
-</li>
+            <div class="list-group">
 
-            {% endfor %}
+                {% for skill in phase.skills.all %}
 
-        </ul>
+                <div class="list-group-item">
 
-        <h3>Mini Project</h3>
+                    <div class="d-flex justify-content-between align-items-center">
 
-        <p>{{ phase.mini_project }}</p>
+                        <div>
+
+                            {% if skill.id in completed_ids %}
+
+                                <h5 class="text-success">
+                                    ✅ {{ skill.name }}
+                                </h5>
+
+                            {% else %}
+
+                                <h5>
+                                    {{ skill.name }}
+                                </h5>
+
+                            {% endif %}
+
+                            <small class="text-muted">
+
+                                Difficulty:
+                                <strong>{{ skill.difficulty }}</strong>
+
+                                |
+
+                                Estimated Time:
+                                <strong>{{ skill.estimated_time }}</strong>
+
+                            </small>
+
+                        </div>
+
+                        <div>
+
+                            <a href="{% url 'skill_detail' skill.name %}"
+                               class="btn btn-outline-primary btn-sm">
+
+                                View
+
+                            </a>
+
+                            {% if skill.id in completed_ids %}
+
+                                <button
+                                    class="btn btn-success btn-sm"
+                                    disabled>
+
+                                    Completed
+
+                                </button>
+
+                            {% else %}
+
+                                <form
+                                    action="{% url 'complete_skill' skill.id %}"
+                                    method="POST"
+                                    style="display:inline;">
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-success btn-sm">
+
+                                        Complete
+
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <div class="alert alert-warning">
+
+                    No skills available.
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="alert alert-warning">
+
+        No roadmap available.
 
     </div>
 
     {% endfor %}
 
+    <div class="text-center mt-4 mb-5">
+
+        <a href="{% url 'dashboard' %}"
+           class="btn btn-primary btn-lg">
+
+            📊 Go to Dashboard
+
+        </a>
+
+    </div>
+
 </div>
 
-</body>
-
-</html>
+{% endblock %}

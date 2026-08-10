@@ -1,86 +1,108 @@
-{% load static %}
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html>
+{% block content %}
 
-<head>
+<div class="container mt-5">
 
-    <title>Dashboard</title>
+    <h2 class="mb-4">
+        📊 Dashboard
+    </h2>
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <div class="card shadow p-4">
 
-</head>
+        <h4>
+            🎯 Career Goal
+        </h4>
 
-<body>
+        <h3 class="text-primary">
+            {{ career_goal }}
+        </h3>
 
-{% include "navbar.html" %}
+        <hr>
 
-<div class="container">
+        <h4>
+            📈 Readiness Score
+        </h4>
 
-    <h1>👋 Welcome {{ request.user.username }}</h1>
+        <h2 class="text-success">
+            {{ score }}%
+        </h2>
 
-    <p>
-        Let's continue your learning journey.
-    </p>
+        <hr>
 
-    <hr>
+        <h4>
+            📚 Learning Progress
+        </h4>
 
-    <div class="info-box">
+        <div class="progress mb-3" style="height:25px;">
 
-        <h2>🎯 Career Goal</h2>
+            <div
+                class="progress-bar bg-success"
+                role="progressbar"
+                style="width: {{ progress }}%;"
+            >
 
-        <h3>{{ career_goal }}</h3>
+                {{ progress }}%
 
-    </div>
+            </div>
 
-    <br>
+        </div>
 
-    <div class="info-box">
+        <div class="row text-center">
 
-        <h2>📈 Learning Progress</h2>
+            <div class="col-md-4">
 
-        <h1>{{ progress }}%</h1>
+                <div class="card p-3">
 
-        <p>
+                    <h5>✅ Completed</h5>
 
-            {{ completed }}
+                    <h2>{{ completed }}</h2>
 
-            of
+                </div>
 
-            {{ total_skills }}
+            </div>
 
-            skills completed
+            <div class="col-md-4">
 
-        </p>
+                <div class="card p-3">
 
-    </div>
+                    <h5>📖 Remaining</h5>
 
-    <br>
+                    <h2>{{ remaining }}</h2>
 
-    <div class="info-box">
+                </div>
 
-        <h2>📚 Study Plan</h2>
+            </div>
 
-        <p><strong>{{ hours }}</strong> Hours / Day</p>
+            <div class="col-md-4">
 
-        <p><strong>{{ duration }}</strong></p>
+                <div class="card p-3">
 
-    </div>
+                    <h5>📌 Total Skills</h5>
 
-    <br>
+                    <h2>{{ total_skills }}</h2>
 
-    <div class="info-box">
+                </div>
 
-        <h2>⚡ Quick Actions</h2>
+            </div>
 
-        <a class="back-btn" href="{% url 'learning' %}">
-            Continue Learning →
-        </a>
+        </div>
+
+        <br>
+
+        <div class="text-center">
+
+            <a
+                href="{% url 'learning' %}"
+                class="btn btn-primary btn-lg"
+            >
+                🚀 Continue Learning
+            </a>
+
+        </div>
 
     </div>
 
 </div>
 
-</body>
-
-</html>
+{% endblock %}

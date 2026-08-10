@@ -1,83 +1,195 @@
-{% load static %}
-<!DOCTYPE html>
-<html>
-<head>
-    <title>SkillForge</title>
+{% extends "base.html" %}
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
+{% block content %}
 
-<body>
-    {% include "navbar.html" %}
-<div class="container">
+<div class="row justify-content-center">
 
-    <h1>🚀 SkillForge</h1>
+    <div class="col-lg-8">
 
-    <h2>Personalized Career Roadmap Generator</h2>
+        <div class="card shadow-lg border-0">
 
-    <p>Plan your learning journey based on your goals, skills, and available time.</p>
+            <div class="card-body p-5">
 
-    <hr>
+                <div class="text-center mb-4">
 
-    <form method="POST">
+                    <h1 class="fw-bold">
+                        🚀 SkillForge
+                    </h1>
+
+                    <p class="text-muted fs-5">
+                        Personalized Career Roadmap Generator
+                    </p>
+
+                </div>
+
+                <form method="POST">
+
     {% csrf_token %}
 
-        <label>Career Goal</label>
+    <div class="mb-3">
 
-<select name="career_goal">
+        <label class="form-label">Full Name</label>
 
-    <option value="">Select your career goal</option>
-
-    <option>Backend Developer</option>
-    <option>Frontend Developer</option>
-    <option>Full Stack Developer</option>
-    <option>AI / ML Engineer</option>
-    <option>Data Analyst</option>
-    <option>Data Scientist</option>
-    <option>DevOps Engineer</option>
-    <option>Cybersecurity Analyst</option>
-    <option>Product Manager</option>
-    <option>UI / UX Designer</option>
-
-</select>
-
-        <label>Current Skills</label>
-        <br>
-        <textarea
-    rows="5"
-    name="skills"
-    placeholder="Example:
-    Python
-    HTML
-    CSS"></textarea>
-        <br><br>
-
-        <label>Hours Available Per Day</label>
-        <br>
         <input
-        type="number"
-        name="hours"
-        min="1"
-        max="12"
-        placeholder="Example: 3">
-        <br><br>
-        
-        <label>Target Duration</label>
+            type="text"
+            name="full_name"
+            class="form-control"
+            required>
 
-<select name="duration">
+    </div>
 
-    <option>3 Months</option>
-    <option>6 Months</option>
-    <option>9 Months</option>
-    <option>12 Months</option>
+    <div class="row">
 
-</select>
+        <div class="col-md-6">
 
-        <button type="submit">
-    Generate My Roadmap 🚀
-</button>
+            <label class="form-label">Branch</label>
+
+            <select name="branch" class="form-select">
+
+                <option>Computer Science</option>
+                <option>Electronics and Communication</option>
+                <option>Information Technology</option>
+                <option>Electrical Engineering</option>
+                <option>Mechanical Engineering</option>
+                <option>Civil Engineering</option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <label class="form-label">Year</label>
+
+            <select name="year" class="form-select">
+
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <label class="form-label">
+        Current Skills
+    </label>
+
+    <textarea
+        name="skills"
+        rows="4"
+        class="form-control"
+        placeholder="Python, Git, HTML"></textarea>
+
+    <br>
+
+    <label class="form-label">
+        Interests
+    </label>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <input type="checkbox" name="interests" value="Backend">
+            Backend
+
+        </div>
+
+        <div class="col-md-4">
+
+            <input type="checkbox" name="interests" value="AI">
+            AI / ML
+
+        </div>
+
+        <div class="col-md-4">
+
+            <input type="checkbox" name="interests" value="Frontend">
+            Frontend
+
+        </div>
+
+        <div class="col-md-4">
+
+            <input type="checkbox" name="interests" value="Product">
+            Product
+
+        </div>
+
+        <div class="col-md-4">
+
+            <input type="checkbox" name="interests" value="Data">
+            Data
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <label class="form-label">
+                Study Hours / Day
+            </label>
+
+            <input
+                type="number"
+                class="form-control"
+                name="study_hours">
+
+        </div>
+
+        <div class="col-md-6">
+
+            <label class="form-label">
+                Goal
+            </label>
+
+            <select
+                name="goal"
+                class="form-select">
+
+                <option>Internship</option>
+                <option>Placement</option>
+                <option>Higher Studies</option>
+                <option>Freelancing</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <button class="btn btn-primary btn-lg w-100">
+
+        Generate Career Report
+
+    </button>
+
 </form>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 
-</body>
+{% endblock %}

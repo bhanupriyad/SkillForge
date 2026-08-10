@@ -1,100 +1,143 @@
-{% load static %}
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html>
+{% block content %}
 
-<head>
+<div class="card shadow-lg border-0">
 
-    <title>Career Analysis</title>
+    <div class="card-body p-5">
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+        <div class="text-center">
 
-</head>
+            <h1 class="fw-bold">
+                {{ career_goal }}
+            </h1>
 
-<body>
-
-{% include "navbar.html" %}
-
-<div class="container">
-
-    <h1>🎯 Career Analysis Report</h1>
-
-    <h2>{{ career_goal }}</h2>
-
-    <p>
-        We analyzed your current skills and generated a personalized learning path.
-    </p>
-
-    <hr>
-
-    <div class="info-grid">
-
-        <div class="info-box">
-
-            <h3>Readiness Score</h3>
-
-            <h1>{{ score }}%</h1>
+            <p class="text-muted">
+                Here's your personalized career analysis.
+            </p>
 
         </div>
 
-        <div class="info-box">
+        <hr>
 
-            <h3>Target Duration</h3>
+        <h3 class="mb-3">
+            📊 Readiness Score
+        </h3>
 
-            <p>{{ duration }}</p>
+        <div class="progress mb-4" style="height:35px;">
 
-            <h3>Study Time</h3>
+            <div class="progress-bar bg-success"
+                 role="progressbar"
+                 style="width: {{ score }}%;">
 
-            <p>{{ hours }} Hours / Day</p>
+                {{ score }}%
+
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <div class="card border-success shadow-sm">
+
+                    <div class="card-header bg-success text-white">
+
+                        ✅ Skills You Already Have
+
+                    </div>
+
+                    <div class="card-body">
+
+                        {% if known_skills %}
+
+                            {% for skill in known_skills %}
+
+                                <span class="badge bg-success m-1 p-2">
+
+                                    {{ skill }}
+
+                                </span>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <p>No matching skills found.</p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card border-danger shadow-sm">
+
+                    <div class="card-header bg-danger text-white">
+
+                        ❌ Skills To Learn
+
+                    </div>
+
+                    <div class="card-body">
+
+                        {% for skill in missing_skills %}
+
+                            <span class="badge bg-danger m-1 p-2">
+
+                                {{ skill }}
+
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="row text-center mt-4">
+
+            <div class="col">
+
+                <h5>⏳ Study Time</h5>
+
+                <h3>{{ hours }} hrs/day</h3>
+
+            </div>
+
+            <div class="col">
+
+                <h5>🎯 Duration</h5>
+
+                <h3>{{ duration }}</h3>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+
+            <a href="{% url 'learning' %}" class="btn btn-primary btn-lg">
+
+                Continue Learning →
+
+            </a>
 
         </div>
 
     </div>
-
-    <div class="section">
-
-        <h2>✅ Skills You Already Have</h2>
-
-        <ul>
-
-            {% for skill in known_skills %}
-
-                <li>{{ skill }}</li>
-
-            {% empty %}
-
-                <li>No matching skills found.</li>
-
-            {% endfor %}
-
-        </ul>
-
-    </div>
-
-    <div class="section">
-
-        <h2>📈 Skills You Should Learn</h2>
-
-        <ul>
-
-            {% for skill in missing_skills %}
-
-                <li>{{ skill }}</li>
-
-            {% endfor %}
-
-        </ul>
-
-    </div>
-
-    <br>
-
-    <a class="back-btn" href="{% url 'learning' %}">
-        Continue Learning →
-    </a>
 
 </div>
 
-</body>
-
-</html>
+{% endblock %}

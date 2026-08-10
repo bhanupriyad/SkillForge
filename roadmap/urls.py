@@ -23,6 +23,12 @@ urlpatterns = [
     ),
 
     path(
+        "complete/<int:skill_id>/",
+        views.complete_skill,
+        name="complete_skill",
+    ),
+
+    path(
         "skill/<str:skill_name>/",
         views.skill_detail,
         name="skill_detail",

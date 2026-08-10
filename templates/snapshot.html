@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow-lg border-0">
+
+    <div class="card-body">
+
+        <h2 class="mb-4">
+
+            🎯 Career Snapshot
+
+        </h2>
+
+        <h4>
+
+            Hello, {{ profile.full_name }}
+
+        </h4>
+
+        <hr>
+
+        <h5>Career Readiness</h5>
+
+        <div class="progress mb-4" style="height:30px;">
+
+            <div class="progress-bar bg-success"
+
+                 style="width:{{ readiness }}%;">
+
+                {{ readiness }}%
+
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4">
+
+                <div class="card border-success">
+
+                    <div class="card-header">
+
+                        Eligible Today
+
+                    </div>
+
+                    <div class="card-body">
+
+                        {% for role in roles %}
+
+                            <p>✅ {{ role }}</p>
+
+                        {% empty %}
+
+                            <p>No roles yet.</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card border-primary">
+
+                    <div class="card-header">
+
+                        Recommended Career Paths
+
+                    </div>
+
+                    <div class="card-body">
+
+                        {% for path in paths %}
+
+                            <p>🚀 {{ path }}</p>
+
+                        {% empty %}
+
+                            <p>No recommendation yet.</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card border-danger">
+
+                    <div class="card-header">
+
+                        Skills To Learn
+
+                    </div>
+
+                    <div class="card-body">
+
+                        {% for skill in missing %}
+
+                            <p>📘 {{ skill }}</p>
+
+                        {% empty %}
+
+                            <p>You're all set!</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+
+            <a href="/learning/"
+
+               class="btn btn-primary btn-lg">
+
+                Generate Roadmap →
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

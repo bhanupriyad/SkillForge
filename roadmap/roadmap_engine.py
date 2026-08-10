@@ -1,5 +1,4 @@
-from careers.models import Career, Skill, LearningPhase
-
+from .models import Career, Skill, LearningPhase
 
 class RoadmapEngine:
 

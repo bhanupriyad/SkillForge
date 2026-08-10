@@ -3,41 +3,62 @@ from django.contrib.auth.decorators import login_required
 
 from .roadmap_engine import RoadmapEngine
 from .skill_data import SKILLS
-from .models import Skill
+from .models import Skill, Career, LearningPhase, Progress
+from .opportunity_engine import OpportunityEngine
+from .models import UserProfile
 
 
 def home(request):
 
     if request.method == "POST":
 
-        career_goal = request.POST.get("career_goal")
-        skills = request.POST.get("skills")
-        hours = request.POST.get("hours")
-        duration = request.POST.get("duration")
+        profile = UserProfile.objects.create(
 
-        engine = RoadmapEngine(career_goal, skills)
+            user=request.user,
 
-        request.session["career_goal"] = career_goal
-        request.session["skills"] = skills
-        request.session["hours"] = hours
-        request.session["duration"] = duration
+            full_name=request.POST["full_name"],
+
+            branch=request.POST["branch"],
+
+            year=request.POST["year"],
+
+            current_skills=request.POST["skills"],
+
+            interests=", ".join(request.POST.getlist("interests")),
+
+            study_hours=request.POST["study_hours"],
+
+            goal=request.POST["goal"]
+
+        )
+
+        engine = OpportunityEngine(profile)
+        request.session["career_goal"] = engine.recommended_paths()[0]
+
+        request.session["skills"] = profile.current_skills
+
+        request.session["hours"] = profile.study_hours
+
+        request.session["duration"] = "8 Weeks"
+        
 
         context = {
 
-            "career_goal": career_goal,
-            "hours": hours,
-            "duration": duration,
+            "profile": profile,
 
-            "known_skills": engine.get_known_skills(),
-            "missing_skills": engine.get_missing_skills(),
-            "score": engine.readiness_score(),
+            "readiness": engine.get_readiness(),
+
+            "roles": engine.eligible_roles(),
+
+            "paths": engine.recommended_paths(),
+
+            "missing": engine.missing_skills()
 
         }
 
-        return render(request, "analysis.html", context)
+        return render(request, "snapshot.html", context)
 
     return render(request, "home.html")
-
 
 @login_required
 def dashboard(request):
@@ -52,7 +73,19 @@ def dashboard(request):
 
     engine = RoadmapEngine(career_goal, skills)
 
-    total_skills = Skill.objects.count()
+    total_skills = Skill.objects.filter(
+        career=engine.career
+    ).count()
+
+    completed = Progress.objects.filter(
+        user=request.user,
+        completed=True
+    ).count()
+
+    progress = 0
+
+    if total_skills:
+        progress = round((completed / total_skills) * 100)
 
     context = {
 
@@ -60,11 +93,12 @@ def dashboard(request):
         "hours": hours,
         "duration": duration,
 
-        "progress": 0,
-        "completed": 0,
-        "total_skills": total_skills,
-
         "score": engine.readiness_score(),
+
+        "completed": completed,
+        "total_skills": total_skills,
+        "progress": progress,
+        "remaining": total_skills - completed,
 
     }
 
@@ -73,8 +107,7 @@ def dashboard(request):
         "dashboard.html",
         context
     )
-
-
+@login_required
 def learning(request):
 
     career_goal = request.session.get("career_goal")
@@ -85,10 +118,16 @@ def learning(request):
 
     engine = RoadmapEngine(career_goal, skills)
 
+    completed_ids = Progress.objects.filter(
+        user=request.user,
+        completed=True
+    ).values_list("skill_id", flat=True)
+
     context = {
 
-        "career_goal": career_goal,
-        "phases": engine.get_phases()
+        "career": engine.career,
+        "phases": engine.get_phases(),
+        "completed_ids": completed_ids,
 
     }
 
@@ -98,23 +137,41 @@ def learning(request):
         context
     )
 
-
 def skill_detail(request, skill_name):
 
-    skill = SKILLS.get(skill_name)
+    skill = Skill.objects.filter(name=skill_name).first()
 
     if not skill:
         return render(request, "404.html")
 
+    info = SKILLS.get(skill_name)
+
     context = {
 
-        "skill_name": skill_name,
-        "skill": skill,
+        "skill": info,
+        "skill_name": skill.name,
+        "skill_id": skill.id,
 
     }
 
-    return render(
-        request,
-        "skill_detail.html",
-        context
-    )
+    return render(request, "skill_detail.html", context)
+@login_required
+def complete_skill(request, skill_id):
+
+    if request.method == "POST":
+
+        skill = Skill.objects.get(id=skill_id)
+
+        Progress.objects.update_or_create(
+
+            user=request.user,
+
+            skill=skill,
+
+            defaults={
+                "completed": True
+            }
+
+        )
+
+    return redirect("dashboard")

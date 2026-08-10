@@ -1,95 +1,65 @@
-{% load static %}
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html>
+{% block content %}
 
-<head>
+<div class="container mt-5">
 
-    <title>{{ skill_name }}</title>
+    <div class="card shadow">
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+        <div class="card-body">
 
-</head>
+            <h2>{{ skill_name }}</h2>
 
-<body>
-    {% include "navbar.html" %}
+            <hr>
 
-<div class="container">
+            <h4>Description</h4>
+            <p>{{ skill.description }}</p>
 
-    <div class="skill-card">
-
-        <h1>🚀 {{ skill_name }}</h1>
-
-        <div class="info-grid">
-
-            <div class="info-box">
-                <h3>Difficulty</h3>
-                <p>{{ skill.difficulty }}</p>
-            </div>
-
-            <div class="info-box">
-                <h3>Estimated Time</h3>
-                <p>{{ skill.time }}</p>
-            </div>
-
-        </div>
-
-        <div class="section">
-
-            <h2>📘 Why Learn?</h2>
-
+            <h4>Why Learn This?</h4>
             <p>{{ skill.why }}</p>
 
-        </div>
+            <h4>Estimated Time</h4>
+            <p>{{ skill.estimated_time }}</p>
 
-        <div class="section">
-
-            <h2>✅ Prerequisites</h2>
-
-            <ul>
-
-                {% for item in skill.prerequisites %}
-
-                    <li>{{ item }}</li>
-
-                {% endfor %}
-
-            </ul>
-
-        </div>
-
-        <div class="section">
-
-            <h2>📚 Learning Resources</h2>
-
-            <ul>
-
-                {% for item in skill.resources %}
-
-                    <li>{{ item }}</li>
-
-                {% endfor %}
-
-            </ul>
-
-        </div>
-
-        <div class="section">
-
-            <h2>💻 Mini Project</h2>
-
+            <h4>Mini Project</h4>
             <p>{{ skill.project }}</p>
 
-        </div>
+            <h4>Learning Resources</h4>
 
-        <a class="back-btn" href="{% url 'learning' %}">
-            ← Back to Learning Journey
-        </a>
+            <p>
+                📘
+                <a href="{{ skill.documentation }}" target="_blank">
+                    Official Documentation
+                </a>
+            </p>
+
+            <p>
+                ▶️
+                <a href="{{ skill.youtube }}" target="_blank">
+                    YouTube Tutorial
+                </a>
+            </p>
+
+            <hr>
+
+            <form method="POST" action="{% url 'complete_skill' skill_id %}">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-success">
+                    ✔ Mark as Completed
+                </button>
+            </form>
+
+            <br>
+
+            <a href="{% url 'learning' %}" class="btn btn-primary">
+                ← Back to Learning Roadmap
+            </a>
+
+        </div>
 
     </div>
 
 </div>
 
-</body>
-
-</html>
+{% endblock %}
